@@ -1,0 +1,33 @@
+name: Format Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Python (ruff)
+        run: uv run ruff format --check .
+
+      - name: SQL (sqlfluff)
+        run: |
+          uv run sqlfluff format music_analytics/models
+          git diff --exit-code -- "*.sql" || (echo "SQL files need formatting. Run: uv run sqlfluff format music_analytics/models" && exit 1)
+
+      - name: YAML (prettier)
+        uses: rutajdash/prettier-cli-action@v1.0.2
+        with:
+          file_pattern: "**/*.yml **/*.yaml"
+          prettier_version: 3.5.3

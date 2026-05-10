@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: japan_popular_tracks
+    description: |
+      日本語名アーティスト（ひらがな・カタカナ・漢字）に絞り、
+      アイドル系タグ（idol / j-idol / kpop 等）を除外した人気トラック上位100件。
+      リスナー数の降順でランキング付け。
+    columns:
+      - name: rank
+        description: リスナー数降順のランク
+        data_tests:
+          - not_null
+          - unique
+      - name: track_name
+        description: トラック名
+        data_tests:
+          - not_null
+      - name: artist_name
+        description: アーティスト名
+        data_tests:
+          - not_null
+      - name: listeners
+        description: リスナー数
+        data_tests:
+          - not_null
+      - name: duration_sec
+        description: 曲の長さ（秒）
+      - name: url
+        description: Last.fm のトラックページURL

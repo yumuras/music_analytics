@@ -5,10 +5,28 @@ requires-python = ">=3.13"
 dependencies = [
     "dbt-core>=1.11.8",
     "dbt-duckdb>=1.10.1",
+    "pandas>=3.0.2",
+    "prefect>=3.7.0",
+    "requests>=2.33.1",
 ]
 
 [dependency-groups]
 dev = [
+    "ruff>=0.15.12",
     "sqlfluff>=4.1.0",
     "sqlfluff-templater-dbt>=4.1.0",
 ]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.sqlfluff.core]
+templater = "dbt"
+dialect = "duckdb"
+max_line_length = 100
+
+[tool.sqlfluff.templater.dbt]
+project_dir = "music_analytics"

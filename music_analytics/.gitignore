@@ -1,4 +1,5 @@
-
+.env
+.claude
 target/
 dbt_packages/
 logs/

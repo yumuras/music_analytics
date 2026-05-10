@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: raw_lastfm_tracks
+    description: Last.fm API (geo.gettoptracks) から取得した日本の人気トラック（最大500件）
+    columns:
+      - name: rank
+        description: Last.fm 上の順位
+        data_tests:
+          - not_null
+          - unique
+      - name: track_name
+        description: トラック名
+        data_tests:
+          - not_null
+      - name: artist_name
+        description: アーティスト名
+        data_tests:
+          - not_null
+      - name: listeners
+        description: リスナー数
+        data_tests:
+          - not_null
+      - name: duration_sec
+        description: 曲の長さ（秒）
+      - name: url
+        description: Last.fm のトラックページURL

@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: raw_lastfm_artist_tags
+    description: Last.fm API (artist.getTopTags) から取得したアーティストごとの上位5タグ
+    columns:
+      - name: artist_name
+        description: アーティスト名
+        data_tests:
+          - not_null
+      - name: tag
+        description: タグ名（小文字に正規化済み）
+        data_tests:
+          - not_null
